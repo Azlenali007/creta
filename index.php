@@ -1,4 +1,26 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+$logDir = __DIR__ . '/storage/logs';
+if (!is_dir($logDir)) {
+    mkdir($logDir, 0755, true);
+}
+ini_set('log_errors', 1);
+ini_set('error_log', $logDir . '/error.log');
+
+set_exception_handler(function($e) {
+    http_response_code(500);
+    echo "<div style='background:#0f172a;color:#f87171;padding:32px;font-family:system-ui,sans-serif;margin:40px auto;max-width:650px;border-radius:16px;border:1px solid #ef4444;box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.5);'>";
+    echo "<h2 style='margin-top:0;color:#fca5a5;'>Nexus Gaming Platform - System Error</h2>";
+    echo "<p><strong>Error:</strong> " . htmlspecialchars($e->getMessage()) . "</p>";
+    echo "<p style='font-size:13px;color:#94a3b8;'>Please verify that the database is installed and configured correctly in <code>config/database.php</code>.</p>";
+    echo "<div style='margin-top:20px;'><a href='/install/index.php' style='background:#4f46e5;color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;'>Run Installation Wizard</a></div>";
+    echo "</div>";
+    error_log($e->getMessage() . "\n" . $e->getTraceAsString());
+});
+
 session_start();
 
 $requestUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
