@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100) UNIQUE NOT NULL,
     mobile VARCHAR(20) DEFAULT NULL,
     password VARCHAR(255) NOT NULL,
-    status ENUM('active', 'blocked', 'pending') DEFAULT 'active',
+    status VARCHAR(20) DEFAULT 'active',
     referral_code VARCHAR(20) UNIQUE DEFAULT NULL,
     referred_by INT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

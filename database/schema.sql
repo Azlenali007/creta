@@ -1,4 +1,4 @@
--- Nexus Gaming Platform Database Schema
+-- Nexus Gaming Platform Database Schema (Universal SQLite & MySQL Compatible)
 
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(100) UNIQUE NOT NULL,
     mobile VARCHAR(20) DEFAULT NULL,
     password VARCHAR(255) NOT NULL,
-    status ENUM('active', 'blocked', 'pending') DEFAULT 'active',
+    status VARCHAR(20) DEFAULT 'active',
     referral_code VARCHAR(20) UNIQUE DEFAULT NULL,
     referred_by INT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS wallets (
 CREATE TABLE IF NOT EXISTS wallet_transactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
-    type VARCHAR(50) NOT NULL, -- deposit, withdrawal, game_win, game_loss, bonus
+    type VARCHAR(50) NOT NULL,
     amount DECIMAL(15,2) NOT NULL,
     reference_id VARCHAR(100) DEFAULT NULL,
     description TEXT DEFAULT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS deposits (
     amount DECIMAL(15,2) NOT NULL,
     gateway VARCHAR(50) NOT NULL,
     transaction_ref VARCHAR(100) DEFAULT NULL,
-    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    status VARCHAR(20) DEFAULT 'pending',
     admin_notes TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS withdrawals (
     user_id INT NOT NULL,
     amount DECIMAL(15,2) NOT NULL,
     payment_details TEXT NOT NULL,
-    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    status VARCHAR(20) DEFAULT 'pending',
     admin_notes TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -82,7 +82,7 @@ CREATE TABLE IF NOT EXISTS withdrawals (
 
 CREATE TABLE IF NOT EXISTS notifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT DEFAULT NULL, -- NULL means broadcast to all users
+    user_id INT DEFAULT NULL,
     title VARCHAR(150) NOT NULL,
     message TEXT NOT NULL,
     is_read TINYINT(1) DEFAULT 0,

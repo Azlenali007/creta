@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS deposits (
     amount DECIMAL(15,2) NOT NULL,
     gateway VARCHAR(50) NOT NULL,
     transaction_ref VARCHAR(100) DEFAULT NULL,
-    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    status VARCHAR(20) DEFAULT 'pending',
     admin_notes TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS withdrawals (
     user_id INT NOT NULL,
     amount DECIMAL(15,2) NOT NULL,
     payment_details TEXT NOT NULL,
-    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    status VARCHAR(20) DEFAULT 'pending',
     admin_notes TEXT DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
