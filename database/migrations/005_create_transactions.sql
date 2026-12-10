@@ -1,6 +1,6 @@
 -- Migration 005: Transactions table
 CREATE TABLE IF NOT EXISTS wallet_transactions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INT NOT NULL,
     type VARCHAR(50) NOT NULL,
     amount DECIMAL(15,2) NOT NULL,
