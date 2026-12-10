@@ -1,0 +1,13 @@
+-- Migration 001: Users table
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    mobile VARCHAR(20) DEFAULT NULL,
+    password VARCHAR(255) NOT NULL,
+    status ENUM('active', 'blocked', 'pending') DEFAULT 'active',
+    referral_code VARCHAR(20) UNIQUE DEFAULT NULL,
+    referred_by INT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

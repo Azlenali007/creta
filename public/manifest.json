@@ -1,0 +1,15 @@
+{
+  "name": "Nexus Gaming Platform",
+  "short_name": "NexusGames",
+  "start_url": "/user/dashboard.php",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/public/assets/images/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

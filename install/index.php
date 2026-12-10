@@ -1,0 +1,45 @@
+<?php
+session_start();
+$step = $_GET['step'] ?? 1;
+
+if (file_exists(__DIR__ . '/installed.lock') && $step != 5) {
+    header('Location: /user/login.php');
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming Platform - Installation Wizard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/install/assets/installer.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">Nexus Gaming Platform</h1>
+            <p class="text-slate-400 text-sm mt-1">Installation Wizard - Step <?= $step ?> of 5</p>
+        </div>
+
+        <?php if ($step == 1): ?>
+            <div class="space-y-4">
+                <h2 class="text-xl font-semibold">Welcome to Installation</h2>
+                <p class="text-slate-300 text-sm">This wizard will guide you through setting up your database, creating admin credentials, and configuring your gaming platform.</p>
+                <div class="pt-4">
+                    <a href="?step=2" class="w-full block text-center bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2.5 rounded-xl transition">Start Requirements Check</a>
+                </div>
+            </div>
+        <?php elseif ($step == 2): ?>
+            <?php require __DIR__ . '/requirements.php'; ?>
+        <?php elseif ($step == 3): ?>
+            <?php require __DIR__ . '/database.php'; ?>
+        <?php elseif ($step == 4): ?>
+            <?php require __DIR__ . '/create-admin.php'; ?>
+        <?php elseif ($step == 5): ?>
+            <?php require __DIR__ . '/finish.php'; ?>
+        <?php endif; ?>
+    </div>
+</body>
+</html>
